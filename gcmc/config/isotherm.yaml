@@ -1,0 +1,31 @@
+gas: CO2
+structure_name: mum-1
+
+simulation:
+  temperature_k: 298
+  pressures_bar: [0.1, 0.5, 1.0, 5.0, 10.0]
+  cycles: 20000
+  initial_cycles: 5000
+  random_seed: 13579
+  moves:
+    insert_probability: 0.35
+    delete_probability: 0.35
+    translate_probability: 0.30
+  translate_max_angstrom: 1.5
+
+forcefield:
+  cutoff_angstrom: 12.0
+  framework_atom_parameters:
+    Si: {sigma_angstrom: 3.826, epsilon_k: 202.0}
+    O: {sigma_angstrom: 3.118, epsilon_k: 52.0}
+    Al: {sigma_angstrom: 4.008, epsilon_k: 254.0}
+  default_atom_parameters: {sigma_angstrom: 3.5, epsilon_k: 100.0}
+  gas_parameters:
+    CO2: {sigma_angstrom: 3.30, epsilon_k: 190.0, mass_amu: 44.01}
+    CH4: {sigma_angstrom: 3.73, epsilon_k: 148.0, mass_amu: 16.04}
+    N2: {sigma_angstrom: 3.31, epsilon_k: 71.4, mass_amu: 28.01}
+  mu_reference_kjmol: -25.0
+  reference_pressure_bar: 1.0
+
+output:
+  write_every: 500
